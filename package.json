@@ -1,0 +1,54 @@
+{
+  "name": "@vitalfew/safeslice-mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.riceharvest/safeslice",
+  "description": "Zero-dependency MCP stdio-to-Streamable-HTTP bridge and JavaScript/TypeScript SDK for SafeSlice (vitalfew.dev) \u2014 verbatim context slicing, reranking, and prompt-injection firewall.",
+  "type": "module",
+  "license": "MIT",
+  "author": "vitalfew.dev <myappleiddarimaan@gmail.com>",
+  "homepage": "https://vitalfew.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/riceharvest/safeslice-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/riceharvest/safeslice-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "safeslice",
+    "vitalfew",
+    "context-compression",
+    "rerank",
+    "prompt-injection",
+    "firewall",
+    "ai-sdk",
+    "claude-code",
+    "cursor",
+    "cline"
+  ],
+  "bin": {
+    "safeslice-mcp": "./bin/safeslice-mcp.mjs"
+  },
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

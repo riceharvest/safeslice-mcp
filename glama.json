@@ -1,0 +1,45 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "riceharvest"
+  ],
+  "name": "SafeSlice",
+  "slug": "safeslice",
+  "homepage": "https://vitalfew.dev",
+  "documentation": "https://api.vitalfew.dev/llms.txt",
+  "benchmarks": "https://api.vitalfew.dev/benchmarks.md",
+  "openapi": "https://api.vitalfew.dev/openapi.json",
+  "remote": {
+    "transport": "streamable-http",
+    "url": "https://api.vitalfew.dev/mcp",
+    "auth": {
+      "type": "bearer",
+      "header": "Authorization",
+      "oauthProtectedResource": "https://api.vitalfew.dev/.well-known/oauth-protected-resource",
+      "deviceAuthorizationEndpoint": "https://api.vitalfew.dev/v1/agent/auth/device"
+    }
+  },
+  "stdioBridge": {
+    "command": "npx",
+    "args": ["-y", "@vitalfew/safeslice-mcp"],
+    "env": {
+      "SAFESLICE_API_KEY": "ss_live_..."
+    }
+  },
+  "tools": [
+    "read_url",
+    "read_github_thread",
+    "slice_ci_log",
+    "search_verified_skills",
+    "get_balance",
+    "get_usage",
+    "create_checkout_link"
+  ],
+  "categories": [
+    "Developer Tools",
+    "Search & Data Extraction",
+    "Security",
+    "Web Scraping"
+  ],
+  "pricing": "$0.01 / 1M input tokens (prepaid credits, never expire; Stripe + Base USDC x402)"
+}

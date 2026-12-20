@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.riceharvest/safeslice",
+  "title": "SafeSlice",
+  "description": "Verbatim web/CI context slicing, reranking, and prompt-injection firewall for coding agents.",
+  "version": "2.0.0",
+  "websiteUrl": "https://vitalfew.dev",
+  "repository": {
+    "url": "https://github.com/riceharvest/safeslice-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://api.vitalfew.dev/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.vitalfew.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token for api.vitalfew.dev (format: Bearer ss_live_...)",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "SafeSlice API key from https://vitalfew.dev (or RFC 8628 device flow via /v1/agent/auth/device)",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "ss_live_..."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Smithery.ai remote MCP configuration for SafeSlice (https://vitalfew.dev)
+# Endpoint: https://api.vitalfew.dev/mcp (Streamable HTTP, JSON-RPC 2.0)
+startCommand:
+  type: "http"
+  url: "https://api.vitalfew.dev/mcp"
+  headers:
+    Authorization: "Bearer ${apiKey}"
+
+configSchema:
+  type: "object"
+  required:
+    - apiKey
+  properties:
+    apiKey:
+      type: "string"
+      title: "SafeSlice API Key"
+      description: "Your SafeSlice API key (ss_live_...) from https://vitalfew.dev/activity or RFC 8628 device flow (POST https://api.vitalfew.dev/v1/agent/auth/device)."
+    defaultFirewall:
+      type: "string"
+      title: "Default Firewall Profile"
+      enum:
+        - balanced
+        - strict
+        - high_precision
+      default: "balanced"
+      description: "Prompt-injection firewall sensitivity profile for read_url, read_github_thread, and slice_ci_log."
+
+exampleConfig:
+  apiKey: "ss_live_example_key_replace_me"
+  defaultFirewall: "balanced"
