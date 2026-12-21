@@ -1,5 +1,7 @@
 # SafeSlice MCP Server, Agent Skill & JS/TS SDK
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-riceharvest-safeslice-mcp-64cc4576/badge.svg)](https://www.tensorblock.co/mcp/servers/github-riceharvest-safeslice-mcp-64cc4576)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **SafeSlice** ([vitalfew.dev](https://vitalfew.dev)) is a hosted **Streamable-HTTP MCP server**, **context slicer**, **cross-encoder reranker**, and **prompt-injection firewall** built for coding agents and RAG pipelines.
