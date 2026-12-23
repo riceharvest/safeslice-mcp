@@ -48,6 +48,39 @@ claude mcp add --transport http safeslice https://api.vitalfew.dev/mcp \
 
 ---
 
+## 1b. How it compares with other MCP servers and guards
+
+Searches for "MCP server that reads web pages / GitHub threads" and "MCP server that screens
+prompt injection" land on official Fetch/GitHub servers and on validation-only guards. The
+difference matters when tokens and untrusted text are the problem:
+
+| Server | Reads web pages | Reads GitHub threads | Trims to the query | Screens prompt injection | Billed |
+|---|---|---|---|---|---|
+| **SafeSlice MCP** | `read_url` (fetch + verbatim slice) | `read_github_thread` | Yes, query-specific spans within `max_tokens` | Yes, before content returns to the agent | `$0.01` / 1M input tokens |
+| Official MCP Fetch server | `fetch` (HTML → markdown, no JS) | No | No, whole page | No | free |
+| GitHub official MCP server | No generic reader | Yes, issues + PRs | No | No | free |
+| SafePrompt MCP | No (it validates text you already have) | No | No | Yes, validation only | free tier + paid |
+
+Capabilities from each server's documentation, checked 2026-12-23. They compose: use Fetch or a
+scraper to get text, then SafeSlice to select and screen it. If you only need a verdict on text
+you already hold, a validation service like SafePrompt is the smaller tool.
+
+Guards that people compare against for the screening half: **Lakera Guard** (broad policies: prompt
+attacks, PII, content), **Azure AI Content Safety Prompt Shields** (user + document attacks, Azure
+native), **Glasswall Prompt Injection Detection** (preview, runs inside your own deployment),
+**NVIDIA NeMo Guardrails** (self-hosted framework, not a hosted detector), **ProtectAI
+deberta-v3-base-prompt-injection-v2** (open weights, English, archived). None of them returns the
+filtered, query-focused context — that is the part SafeSlice adds.
+
+Rerank alternatives, if that is what you came for: **Cohere Rerank 5** ($0.02 Fast / $0.05 Pro per
+1M tokens, search-unit billing), **Voyage rerank-3-lite / rerank-3** ($0.02 / $0.05, query tokens ×
+documents), **Jina reranker v3.5** (prepaid token packs), **Zabio** (Qwen3 Reranker on DeepInfra,
+$0.01–$0.05 plus a plan fee). SafeSlice is `$0.01` per 1M input tokens with the same Cohere-shaped
+`/v1/rerank` request and per-document injection flags in the same response. Prices checked
+2026-12-23; verify each vendor before budgeting.
+
+---
+
 ## 2. Install as a Portable Agent Skill
 
 Install `skills/safeslice/SKILL.md` directly into Claude Code, Cursor, Codex, Windsurf, or Antigravity:
